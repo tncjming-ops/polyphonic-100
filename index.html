@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="破音字教學100級（分享版）：100 個破音字逐級闖關，教學卡、5 題練習、星星與錯題本，進度存在自己的瀏覽器裡。" />
+    <link rel="icon" href="data:," />
+    <title>破音字教學100級（分享版）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #faf6ec;
+        --surface: #ffffff;
+        --surface-alt: #f3ecdc;
+        --text: #2b2620;
+        --dim: #6f6353;
+        --border: #e8dfca;
+        --accent: #c93a2e;
+        --on-accent: #ffffff;
+        --teal: #0b7a6e;
+        --gold: #e8940a;
+        --locked: #b9b0a0;
+        --good: #177a41;
+        --good-bg: #e3f4e8;
+        --bad: #b5341f;
+        --bad-bg: #fdecea;
+        --shadow: 0 2px 10px rgba(90, 70, 30, 0.07);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1d1a15;
+          --surface: #2a261e;
+          --surface-alt: #383124;
+          --text: #f2ecdd;
+          --dim: #c0b398;
+          --border: #453d2e;
+          --accent: #e0574a;
+          --teal: #3ec9b8;
+          --gold: #f5b93f;
+          --locked: #6e6455;
+          --good: #4cc97a;
+          --good-bg: #1e3a28;
+          --bad: #ff8a7a;
+          --bad-bg: #452622;
+          --shadow: none;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+        padding-bottom: calc(4.5rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      button { font: inherit; cursor: pointer; min-height: 2.75rem; }
+      button:disabled { cursor: not-allowed; }
+      input { font: inherit; min-height: 2.75rem; }
+      .font-char { font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; }
+      .wrap { max-width: 48rem; margin: 0 auto; padding: 0 1rem 2rem; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1.5rem;
+        box-shadow: var(--shadow);
+      }
+      .rice-grid {
+        position: relative;
+        display: flex; align-items: center; justify-content: center;
+        background:
+          linear-gradient(to right, transparent calc(50% - 0.5px), color-mix(in srgb, var(--accent) 35%, transparent) calc(50% - 0.5px), color-mix(in srgb, var(--accent) 35%, transparent) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+          linear-gradient(to bottom, transparent calc(50% - 0.5px), color-mix(in srgb, var(--accent) 35%, transparent) calc(50% - 0.5px), color-mix(in srgb, var(--accent) 35%, transparent) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+          linear-gradient(to top right, transparent calc(50% - 0.5px), color-mix(in srgb, var(--accent) 22%, transparent) calc(50% - 0.5px), color-mix(in srgb, var(--accent) 22%, transparent) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+          linear-gradient(to bottom right, transparent calc(50% - 0.5px), color-mix(in srgb, var(--accent) 22%, transparent) calc(50% - 0.5px), color-mix(in srgb, var(--accent) 22%, transparent) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+          var(--surface);
+        border: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+      }
+      .btn-primary {
+        background: var(--accent); color: var(--on-accent);
+        border: none; border-radius: 999px; padding: 0.8rem 1.6rem;
+        font-weight: 700; font-size: 1rem;
+      }
+      .btn-primary:active { transform: scale(0.98); }
+      .btn-soft {
+        background: var(--surface-alt); color: var(--text);
+        border: 1px solid var(--border); border-radius: 999px;
+        padding: 0.8rem 1.2rem; font-weight: 700;
+      }
+      .btn-ghost {
+        background: var(--surface); color: var(--dim);
+        border: 1px solid var(--border); border-radius: 999px;
+        padding: 0.55rem 1.1rem; font-weight: 700; font-size: 0.9rem;
+        white-space: nowrap; flex-shrink: 0;
+      }
+      .chip {
+        background: var(--surface-alt); color: var(--teal);
+        border-radius: 999px; padding: 0.25rem 0.7rem;
+        font-size: 0.92rem; font-weight: 700; white-space: nowrap;
+      }
+      .storage-note {
+        margin-top: 1rem;
+        background: var(--surface-alt);
+        border: 1px dashed color-mix(in srgb, var(--teal) 55%, transparent);
+        border-radius: 1rem;
+        padding: 0.7rem 1rem;
+        font-size: 0.9rem; line-height: 1.6; color: var(--text);
+      }
+      .storage-note strong { color: var(--teal); }
+      .progress-track { height: 0.75rem; border-radius: 999px; background: var(--surface-alt); overflow: hidden; }
+      .progress-fill { height: 100%; border-radius: 999px; background: var(--teal); transition: width 0.4s ease; }
+      .search-row { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+      .search-input {
+        flex: 1 1 100%; min-width: 0;
+        border-radius: 999px; padding: 0.65rem 1.1rem; font-size: 1rem;
+        background: var(--surface); border: 1px solid var(--border); color: var(--text); outline: none;
+      }
+      .search-input:focus { border-color: var(--teal); }
+      @media (min-width: 640px) { .search-input { flex: 1 1 auto; } }
+      .filter-btn {
+        border-radius: 999px; padding: 0.55rem 1.1rem; font-size: 0.9rem; font-weight: 700;
+        background: var(--surface); color: var(--dim); border: 1px solid var(--border);
+      }
+      .filter-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+      .unit-title { margin: 1.6rem 0 0; font-size: 1.12rem; font-weight: 900; display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+      .unit-title .unit-count { font-size: 0.88rem; font-weight: 500; color: var(--dim); }
+      .level-grid { margin-top: 0.75rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+      @media (min-width: 640px) { .level-grid { grid-template-columns: repeat(5, 1fr); } }
+      .level-card {
+        background: var(--surface); border: 1px solid var(--border); border-radius: 1rem;
+        padding: 0.7rem 0.4rem; text-align: center; color: var(--text); box-shadow: var(--shadow);
+        display: flex; flex-direction: column; align-items: center; gap: 0.1rem; min-width: 0;
+      }
+      .level-card.done { border: 2px solid var(--gold); }
+      .level-card.locked { opacity: 0.55; }
+      .level-top { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--dim); padding: 0 0.2rem; }
+      .level-char { font-size: 2.4rem; font-weight: 900; line-height: 1.25; }
+      .level-card.locked .level-char { color: var(--locked); }
+      .level-zhuyin { font-size: 0.78rem; font-weight: 700; color: var(--teal); word-break: break-all; }
+      .level-words { font-size: 0.75rem; color: var(--dim); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .level-foot { margin-top: 0.25rem; font-size: 0.78rem; color: var(--dim); display: flex; align-items: center; gap: 0.35rem; }
+      .stars { letter-spacing: 0.05em; }
+      .hl { font-weight: 900; color: var(--accent); }
+      .teach-layout { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+      @media (min-width: 640px) { .teach-layout { flex-direction: row; align-items: flex-start; } }
+      .teach-big { width: 11rem; height: 11rem; border-radius: 1.5rem; flex-shrink: 0; }
+      .teach-big span { font-size: 6rem; font-weight: 900; line-height: 1; }
+      .reading-list { width: 100%; flex: 1; display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+      .reading-card { padding: 1rem; border-radius: 1rem; }
+      .reading-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+      .reading-z { background: var(--surface-alt); color: var(--teal); border-radius: 999px; padding: 0.2rem 0.8rem; font-size: 1.12rem; font-weight: 900; }
+      .reading-w { font-size: 1.05rem; font-weight: 900; }
+      .reading-m { font-size: 0.92rem; color: var(--dim); }
+      .reading-s { margin: 0.5rem 0 0; font-size: 1.12rem; line-height: 1.7; }
+      .quiz-sentence { text-align: center; font-size: 1.55rem; font-weight: 900; line-height: 1.6; margin: 0; }
+      .quiz-q { text-align: center; font-size: 1.25rem; font-weight: 900; margin: 0.6rem 0 0; }
+      .options { margin-top: 1.25rem; display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
+      @media (min-width: 640px) { .options { grid-template-columns: 1fr 1fr; } }
+      .option {
+        border-radius: 1rem; padding: 1rem; font-size: 1.25rem; font-weight: 900;
+        background: var(--surface-alt); color: var(--text); border: 2px solid transparent;
+        min-height: 3.5rem; word-break: break-word;
+      }
+      .option.correct { background: var(--good-bg); color: var(--good); border-color: var(--good); }
+      .option.wrong { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+      .option.dimmed { color: var(--dim); opacity: 0.6; }
+      .feedback { margin-top: 1.25rem; border-radius: 1rem; padding: 1rem; }
+      .feedback.good { background: var(--good-bg); }
+      .feedback.bad { background: var(--bad-bg); }
+      .feedback .fb-title { font-size: 1.12rem; font-weight: 900; margin: 0; }
+      .feedback.good .fb-title { color: var(--good); }
+      .feedback.bad .fb-title { color: var(--bad); }
+      .feedback .fb-body { margin: 0.35rem 0 0; font-size: 1rem; line-height: 1.65; }
+      .full-btn { width: 100%; margin-top: 0.8rem; padding: 0.95rem 1rem; font-size: 1.05rem; }
+      .result-stars { font-size: 3rem; letter-spacing: 0.15em; line-height: 1.2; }
+      @keyframes pop-in { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+      .pop-in { animation: pop-in 0.35s ease both; }
+      @media (prefers-reduced-motion: reduce) {
+        .pop-in { animation: none; }
+        .progress-fill { transition: none; }
+      }
+      .result-actions { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; }
+      @media (min-width: 640px) { .result-actions { flex-direction: row; } .result-actions > button { flex: 1; } }
+      .wrong-item { display: flex; gap: 0.75rem; padding: 1rem; border-radius: 1.5rem; }
+      .wrong-char { width: 4rem; height: 4rem; border-radius: 0.75rem; flex-shrink: 0; }
+      .wrong-char span { font-size: 2rem; font-weight: 900; }
+      .modal-backdrop {
+        position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.45);
+        display: flex; align-items: flex-end; justify-content: center; padding: 1rem;
+        padding-bottom: calc(1rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      @media (min-width: 640px) { .modal-backdrop { align-items: center; } }
+      .modal { width: 100%; max-width: 24rem; border-radius: 1.5rem; padding: 1.25rem; background: var(--surface); }
+      .modal h2 { margin: 0; font-size: 1.12rem; font-weight: 900; }
+      .modal p { margin: 0.5rem 0 0; font-size: 0.92rem; line-height: 1.65; color: var(--dim); }
+      .modal-actions { margin-top: 1.25rem; display: flex; gap: 0.75rem; }
+      .modal-actions > button { flex: 1; padding: 0.8rem 1rem; }
+      .bottom-nav {
+        position: fixed; inset-inline: 0; bottom: 0; z-index: 40;
+        background: var(--surface); border-top: 1px solid var(--border);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .bottom-nav-inner { max-width: 48rem; margin: 0 auto; display: flex; }
+      .nav-btn {
+        flex: 1; background: none; border: none; position: relative;
+        display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+        padding: 0.6rem 0 0.55rem; font-size: 0.9rem; font-weight: 700; color: var(--dim);
+        min-height: 3.4rem;
+      }
+      .nav-btn[aria-current="page"] { color: var(--accent); }
+      .nav-badge {
+        position: absolute; top: 0.35rem; right: calc(50% - 2rem);
+        min-width: 1.25rem; border-radius: 999px; padding: 0 0.3rem;
+        background: var(--accent); color: var(--on-accent);
+        font-size: 0.75rem; font-weight: 700; text-align: center; line-height: 1.25rem;
+      }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .dim { color: var(--dim); }
+      a { color: var(--teal); font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="modal-root"></div>
+    <nav class="bottom-nav" aria-label="主要導覽">
+      <div class="bottom-nav-inner">
+        <button type="button" class="nav-btn" id="nav-home" data-action="nav-home" aria-current="page">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/></svg>
+          100級課程
+        </button>
+        <button type="button" class="nav-btn" id="nav-wrong" data-action="nav-wrong">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1V4Z"/><path d="M5 16h14"/></svg>
+          錯題本
+          <span class="nav-badge" id="wrong-badge" hidden>0</span>
+        </button>
+      </div>
+    </nav>
+    <script>
+      "use strict";
+      /* 破音字教學資料：100 級，每級一個字（與原版同一套）。
+   讀音集合逐字以教育部《國語辭典簡編本》(dict.concised.moe.edu.tw) 檢索核對，
+   只列國小常用讀音（文言、姓氏等冷僻讀音略去）；意思、造詞與例句依該讀音的義項編寫。 */
+var RAW = [
+  // 第1單元 明星破音字
+  ["樂", [["ㄩㄝˋ", "音樂的聲音", "音樂", "我喜歡聽音樂。"], ["ㄌㄜˋ", "快樂、歡喜", "快樂", "和朋友一起玩，我很快樂。"]]],
+  ["行", [["ㄒㄧㄥˊ", "走路、前進", "行走", "過馬路時要小心行走。"], ["ㄏㄤˊ", "店鋪、行業", "銀行", "媽媽去銀行存錢。"]]],
+  ["還", [["ㄏㄞˊ", "仍然、還沒", "還沒", "雨還沒停，我們等一下再走。"], ["ㄏㄨㄢˊ", "歸還、回來", "歸還", "借的書要記得歸還。"]]],
+  ["長", [["ㄔㄤˊ", "長短的長", "長短", "這兩條繩子的長短不一樣。"], ["ㄓㄤˇ", "長大、生長", "長大", "我長大想當老師。"]]],
+  ["重", [["ㄓㄨㄥˋ", "重要、重量大", "重要", "誠實是很重要的事。"], ["ㄔㄨㄥˊ", "再一次", "重新", "寫錯了就重新寫一次。"]]],
+  ["數", [["ㄕㄨˋ", "數目、數學", "數學", "數學課我們學加減法。"], ["ㄕㄨˇ", "一個一個算", "數一數", "請你數一數有幾顆糖。"]]],
+  ["教", [["ㄐㄧㄠ", "教別人學東西", "教書", "老師在學校教書。"], ["ㄐㄧㄠˋ", "教育、教導", "教育", "教育可以讓人學到知識。"]]],
+  ["覺", [["ㄐㄩㄝˊ", "感覺、覺得", "覺得", "我覺得今天很開心。"], ["ㄐㄧㄠˋ", "睡覺的覺", "睡覺", "晚上十點要上床睡覺。"]]],
+  ["應", [["ㄧㄥ", "應該", "應該", "我們應該準時到校。"], ["ㄧㄥˋ", "回答、答應", "答應", "他答應明天陪我打球。"]]],
+  ["為", [["ㄨㄟˋ", "因為、為了", "因為", "因為下雨，所以我們留在教室。"], ["ㄨㄟˊ", "成為、當作", "成為", "他想成為一位畫家。"]]],
+  // 第2單元 日常小幫手
+  ["著", [["˙ㄓㄜ", "表示正在做", "看著", "弟弟看著窗外的小鳥。"], ["ㄓㄠˊ", "心裡很急", "著急", "找不到鉛筆，他很著急。"], ["ㄓㄨㄛˊ", "穿戴衣物", "穿著", "她穿著一件紅色的外套。"]]],
+  ["了", [["˙ㄌㄜ", "表示事情完成", "好了", "功課寫好了，可以休息了。"], ["ㄌㄧㄠˇ", "明白、清楚", "了解", "我了解這道題目了。"]]],
+  ["得", [["ㄉㄜˊ", "得到、獲得", "得到", "他得到老師的稱讚。"], ["˙ㄉㄜ", "接在動詞後面", "跑得快", "小明跑得快，一下就到終點。"], ["ㄉㄟˇ", "必須、一定要", "得先", "我得先寫完功課才能玩。"]]],
+  ["調", [["ㄊㄧㄠˊ", "頑皮、調皮", "調皮", "小狗很調皮，一直咬鞋子。"], ["ㄉㄧㄠˋ", "調查、調動", "調查", "我們調查同學最喜歡的水果。"]]],
+  ["量", [["ㄌㄧㄤˊ", "測量長短輕重", "量一量", "量一量這張桌子有多長。"], ["ㄌㄧㄤˋ", "力量、數量", "力量", "螞蟻的力量很大，可以搬食物。"]]],
+  ["背", [["ㄅㄟ", "背在身上", "背包", "我把書放進背包裡。"], ["ㄅㄟˋ", "背誦、記住", "背書", "他每天背書，把課文背得很熟。"]]],
+  ["漲", [["ㄓㄤˇ", "價格變高", "漲價", "麵包漲價了，要多付五元。"], ["ㄓㄤˋ", "臉變紅、膨脹", "漲紅", "他跑完步，臉都漲紅了。"]]],
+  ["喝", [["ㄏㄜ", "喝水、喝湯", "喝水", "運動後要多喝水。"], ["ㄏㄜˋ", "大聲叫好", "喝采", "表演結束，大家一起喝采。"]]],
+  ["會", [["ㄏㄨㄟˋ", "開會、聚會", "開會", "老師下午要開會。"], ["ㄎㄨㄞˋ", "計算金錢", "會計", "會計阿姨負責算公司的錢。"]]],
+  ["乾", [["ㄍㄢ", "乾淨、沒有水", "乾淨", "把手洗乾淨再吃飯。"], ["ㄑㄧㄢˊ", "皇帝的名字用字", "乾隆", "乾隆是清朝的一位皇帝。"]]],
+  // 第3單元 生活百貨
+  ["便", [["ㄅㄧㄢˋ", "方便、便利", "方便", "這裡有公車站，出門很方便。"], ["ㄆㄧㄢˊ", "價格低", "便宜", "這本筆記本很便宜。"]]],
+  ["都", [["ㄉㄡ", "全部都是", "都是", "他們都是我的好朋友。"], ["ㄉㄨ", "首都、都市", "首都", "臺北是臺灣的首都。"]]],
+  ["空", [["ㄎㄨㄥ", "天空、空的", "天空", "天空中有白白的雲。"], ["ㄎㄨㄥˋ", "空地、空缺", "空地", "學校旁邊有一塊空地。"]]],
+  ["種", [["ㄓㄨㄥˇ", "植物的種子", "種子", "把種子埋進土裡。"], ["ㄓㄨㄥˋ", "種植、種田", "種田", "農夫在田裡種田。"]]],
+  ["看", [["ㄎㄢˋ", "看見、觀看", "看見", "我看見一隻小貓。"], ["ㄎㄢ", "看守、照顧", "看守", "警衛叔叔看守校門。"]]],
+  ["少", [["ㄕㄠˇ", "數量不多", "多少", "你有多少顆彈珠？"], ["ㄕㄠˋ", "年輕的", "少年", "少年們在球場上奔跑。"]]],
+  ["好", [["ㄏㄠˇ", "很好、善良", "好人", "他是個樂於助人的好人。"], ["ㄏㄠˋ", "喜歡、愛好", "愛好", "他的愛好是畫畫。"]]],
+  ["難", [["ㄋㄢˊ", "困難、不容易", "困難", "這道題目很困難，我想了很久。"], ["ㄋㄢˋ", "災難、禍患", "災難", "地震是一種可怕的災難。"]]],
+  ["結", [["ㄐㄧㄝˊ", "結果、結束", "結果", "比賽的結果出來了。"], ["ㄐㄧㄝ", "結實、堅固", "結實", "這張椅子很結實。"]]],
+  ["參", [["ㄘㄢ", "參加、參與", "參加", "我參加學校的合唱團。"], ["ㄕㄣ", "人參的參", "人參", "人參是一種藥材。"], ["ㄘㄣ", "長短不齊", "參差不齊", "這些樹長得參差不齊。"]]],
+];
+RAW.push(
+  // 第4單元 千變萬化
+  ["盛", [["ㄕㄥˋ", "茂盛、興盛", "茂盛", "花園裡的花開得很茂盛。"], ["ㄔㄥˊ", "把飯裝進碗裡", "盛飯", "媽媽幫我盛飯。"]]],
+  ["興", [["ㄒㄧㄥˋ", "高興、興趣", "高興", "聽到好消息，大家都很高興。"], ["ㄒㄧㄥ", "興建、開始", "興建", "學校旁邊正在興建新大樓。"]]],
+  ["薄", [["ㄅㄛˊ", "厚度小", "薄片", "他把蘋果切成薄片。"], ["ㄅㄛˋ", "薄荷的薄", "薄荷", "薄荷茶喝起來涼涼的。"]]],
+  ["沒", [["ㄇㄟˊ", "沒有", "沒有", "我沒有帶雨傘。"], ["ㄇㄛˋ", "淹沒、沉下去", "淹沒", "大水淹沒了道路。"]]],
+  ["讀", [["ㄉㄨˊ", "讀書、閱讀", "讀書", "他每天晚上讀書。"], ["ㄉㄡˋ", "古文停頓的地方", "句讀", "「句讀」是古文停頓的地方。"]]],
+  ["答", [["ㄉㄚˊ", "回答問題", "回答", "請回答老師的問題。"], ["ㄉㄚ", "答應、同意", "答應", "他答應借我橡皮擦。"]]],
+  ["擔", [["ㄉㄢ", "擔心、擔任", "擔心", "媽媽擔心我淋雨。"], ["ㄉㄢˋ", "肩上的重擔", "重擔", "他挑起生活的重擔。"]]],
+  ["當", [["ㄉㄤ", "擔任、當作", "當班長", "他當班長很負責。"], ["ㄉㄤˋ", "上當、受騙", "上當", "不要相信騙人的話，小心上當。"]]],
+  ["倒", [["ㄉㄠˇ", "跌倒、倒下", "跌倒", "走路要小心，不要跌倒。"], ["ㄉㄠˋ", "倒水、倒垃圾", "倒水", "請幫我倒水。"]]],
+  ["地", [["ㄉㄧˋ", "土地、地面", "土地", "農夫在土地上種菜。"], ["˙ㄉㄜ", "接在形容詞後面", "慢慢地", "烏龜慢慢地爬。"]]],
+  // 第5單元 語氣與輕聲
+  ["的", [["˙ㄉㄜ", "我的、你的", "我的", "這是我的書包。"], ["ㄉㄧˋ", "目標、目的", "目的", "他努力讀書有自己的目的。"], ["ㄉㄧˊ", "確實、真的", "的確", "這件事的確是他做的。"]]],
+  ["處", [["ㄔㄨˇ", "處理、解決", "處理", "老師處理同學的紛爭。"], ["ㄔㄨˋ", "地方、到處", "到處", "公園裡到處都是花。"]]],
+  ["分", [["ㄈㄣ", "分開、分配", "分開", "把蘋果分開，一人一半。"], ["ㄈㄣˋ", "身分、水分", "水分", "西瓜含有很多水分。"]]],
+  ["更", [["ㄍㄥˋ", "更加、更……", "更加", "他跑得更加快了。"], ["ㄍㄥ", "更換、改變", "更換", "衣服濕了要更換。"]]],
+  ["和", [["ㄏㄜˊ", "和好、和平", "和好", "吵架後，他們又和好了。"], ["ㄏㄜˋ", "跟著應和", "附和", "他附和大家的意見。"], ["ㄏㄨㄛˋ", "攪拌麵粉", "和麵", "媽媽和麵做饅頭。"]]],
+  ["幾", [["ㄐㄧˇ", "幾個、多少", "幾個", "你有幾個兄弟姊妹？"], ["ㄐㄧ", "幾乎、差不多", "幾乎", "他幾乎每天都遲到。"]]],
+  ["假", [["ㄐㄧㄚˇ", "真假的假", "真假", "這朵花分不出真假。"], ["ㄐㄧㄚˋ", "放假、假期", "放假", "暑假放假兩個月。"]]],
+  ["間", [["ㄐㄧㄢ", "中間、房間", "中間", "小明坐在中間。"], ["ㄐㄧㄢˋ", "間隔、隔開", "間隔", "兩棵樹之間有間隔。"]]],
+  ["將", [["ㄐㄧㄤ", "將來、快要", "將來", "將來我想當醫生。"], ["ㄐㄧㄤˋ", "將領、大將", "大將", "這位大將帶兵打仗。"]]],
+  ["解", [["ㄐㄧㄝˇ", "解開、解決", "解開", "他解開繩子的結。"], ["ㄐㄧㄝˋ", "押送犯人", "押解", "警察押解犯人到法院。"], ["ㄒㄧㄝˋ", "本領、招數", "解數", "他使出渾身解數想贏比賽。"]]],
+  // 第6單元 動作高手
+  ["圈", [["ㄑㄩㄢ", "圓圈", "圓圈", "他在紙上畫了一個圓圈。"], ["ㄐㄩㄢˋ", "養豬的地方", "豬圈", "豬圈裡有三隻小豬。"]]],
+  ["禁", [["ㄐㄧㄣˋ", "禁止、不可以", "禁止", "教室裡禁止奔跑。"], ["ㄐㄧㄣ", "忍不住", "情不自禁", "聽到笑話，他情不自禁笑了。"]]],
+  ["卷", [["ㄐㄩㄢˋ", "考卷、卷子", "考卷", "老師發下考卷。"], ["ㄐㄩㄢˇ", "卷起來", "卷起", "他卷起袖子洗碗。"]]],
+  ["縫", [["ㄈㄥˊ", "縫衣服", "縫衣服", "奶奶縫衣服的手藝很好。"], ["ㄈㄥˋ", "門縫、裂縫", "門縫", "小貓從門縫鑽進來。"]]],
+  ["露", [["ㄌㄨˋ", "露水", "露水", "清晨的草葉上有露水。"], ["ㄌㄡˋ", "露出來、出現", "露面", "他好久沒露面了。"]]],
+  ["撒", [["ㄙㄚ", "撒嬌、撒謊", "撒嬌", "妹妹向媽媽撒嬌。"], ["ㄙㄚˇ", "撒種子", "撒種", "農夫在田裡撒種。"]]],
+  ["掙", [["ㄓㄥ", "掙扎、用力擺脫", "掙扎", "魚在網裡掙扎。"], ["ㄓㄥˋ", "掙錢、賺錢", "掙錢", "爸爸工作掙錢養家。"]]],
+  ["哄", [["ㄏㄨㄥˇ", "安撫、哄騙", "哄弟弟", "媽媽哄弟弟睡覺。"], ["ㄏㄨㄥ", "很多人一起笑", "哄堂大笑", "笑話一說完，大家哄堂大笑。"]]],
+  ["晃", [["ㄏㄨㄤˋ", "晃動、搖晃", "晃動", "地震時，吊燈不停晃動。"], ["ㄏㄨㄤˇ", "一晃眼、很快過去", "一晃眼", "一晃眼，暑假就結束了。"]]],
+  ["釘", [["ㄉㄧㄥ", "釘子", "釘子", "牆上有一根釘子。"], ["ㄉㄧㄥˋ", "把釘子打進去", "釘住", "他把海報釘住，不讓它掉下來。"]]],
+);
+RAW.push(
+  // 第7單元 進階挑戰
+  ["扇", [["ㄕㄢˋ", "扇子、電扇", "扇子", "奶奶拿著扇子搧風。"], ["ㄕㄢ", "扇風的動作", "扇風", "他用書本扇風。"]]],
+  ["鋪", [["ㄆㄨ", "鋪路、鋪平", "鋪路", "工人正在鋪路。"], ["ㄆㄨˋ", "店鋪、商店", "店鋪", "這條街有很多店鋪。"]]],
+  ["切", [["ㄑㄧㄝ", "切菜、切開", "切菜", "媽媽在廚房切菜。"], ["ㄑㄧㄝˋ", "親切、一切", "親切", "老師說話很親切。"]]],
+  ["散", [["ㄙㄢˋ", "散步、分散", "散步", "晚餐後我們去散步。"], ["ㄙㄢˇ", "散文、鬆散", "散文", "他喜歡讀散文。"]]],
+  ["喪", [["ㄙㄤˋ", "喪失、失去", "喪失", "他喪失了信心。"], ["ㄙㄤ", "喪事、葬禮", "喪事", "鄰居家正在辦喪事。"]]],
+  ["掃", [["ㄙㄠˇ", "掃地、打掃", "掃地", "值日生負責掃地。"], ["ㄙㄠˋ", "掃帚的掃", "掃帚", "他拿掃帚掃落葉。"]]],
+  ["省", [["ㄕㄥˇ", "節省、省錢", "節省", "我們要節省用水。"], ["ㄒㄧㄥˇ", "反省、想一想", "反省", "做錯事要反省。"]]],
+  ["識", [["ㄕˋ", "認識、知識", "認識", "我認識很多新朋友。"], ["ㄓˋ", "標識、記號", "標識", "路口有交通標識。"]]],
+  ["抹", [["ㄇㄛˇ", "抹布、擦拭", "抹布", "他用抹布擦桌子。"], ["ㄇㄛˋ", "塗抹牆壁", "抹牆", "工人抹牆抹得很平。"]]],
+  ["宿", [["ㄙㄨˋ", "宿舍、住宿", "宿舍", "大學生住在宿舍。"], ["ㄒㄧㄡˋ", "星宿、星座", "星宿", "古人觀察星宿來定季節。"], ["ㄒㄧㄡˇ", "一個晚上", "一宿", "他想了一宿，終於想通了。"]]],
+  // 第8單元 身體與自然
+  ["嚇", [["ㄒㄧㄚˋ", "嚇人、驚嚇", "嚇人", "突然的聲音很嚇人。"], ["ㄏㄜˋ", "恐嚇、威脅", "恐嚇", "恐嚇別人是不對的。"]]],
+  ["彈", [["ㄊㄢˊ", "彈琴、彈奏", "彈琴", "姐姐每天練習彈琴。"], ["ㄉㄢˋ", "子彈、炮彈", "子彈", "士兵的子彈用完了。"]]],
+  ["挑", [["ㄊㄧㄠ", "挑選、選擇", "挑選", "他挑選了一本故事書。"], ["ㄊㄧㄠˇ", "挑戰、挑釁", "挑戰", "他接受跑步的挑戰。"]]],
+  ["匙", [["ㄔˊ", "湯匙", "湯匙", "用湯匙喝湯。"], ["˙ㄕ", "鑰匙的匙", "鑰匙", "我把鑰匙放在口袋裡。"]]],
+  ["吐", [["ㄊㄨˇ", "吐氣、吐出來", "吐氣", "深呼吸，先吸氣再吐氣。"], ["ㄊㄨˋ", "嘔吐", "嘔吐", "他暈車，差點嘔吐。"]]],
+  ["拓", [["ㄊㄨㄛˋ", "拓寬、開拓", "拓寬", "這條路正在拓寬。"], ["ㄊㄚˋ", "拓本、拓印", "拓本", "博物館展出古代石碑的拓本。"]]],
+  ["鮮", [["ㄒㄧㄢ", "新鮮", "新鮮", "市場的魚很新鮮。"], ["ㄒㄧㄢˇ", "很少、鮮少", "鮮少", "他鮮少遲到。"]]],
+  ["畜", [["ㄒㄩˋ", "畜牧、飼養", "畜牧", "草原上的人以畜牧為生。"], ["ㄔㄨˋ", "牲畜、家畜", "牲畜", "農場裡養了很多牲畜。"]]],
+  ["要", [["ㄧㄠˋ", "重要、需要", "重要", "健康是最重要的。"], ["ㄧㄠ", "要求、請求", "要求", "他要求多一點時間。"]]],
+  ["與", [["ㄩˇ", "參與、和", "參與", "大家都參與了這次活動。"], ["ㄩˋ", "與會、參加會議", "與會", "與會的人都準時到場。"]]],
+  // 第9單元 文言小高手
+  ["給", [["ㄍㄟˇ", "送給、給你", "送給", "媽媽送給我一本書。"], ["ㄐㄧˇ", "給予、供給", "給予", "老師給予我們很多鼓勵。"]]],
+  ["載", [["ㄗㄞˋ", "裝載、載貨", "裝載", "卡車裝載了很多貨物。"], ["ㄗㄞˇ", "年歲的計算", "三年五載", "他離家三年五載，終於回來了。"]]],
+  ["削", [["ㄒㄧㄠ", "削鉛筆", "削鉛筆", "他用削鉛筆機削鉛筆。"], ["ㄒㄩㄝˋ", "削減、減少", "削減", "公司削減了不必要的開支。"]]],
+  ["勒", [["ㄌㄟ", "勒緊、綁緊", "勒緊", "他把繩子勒緊。"], ["ㄌㄜˋ", "勒令、命令", "勒令", "警察勒令他停車。"]]],
+  ["中", [["ㄓㄨㄥ", "中間、中國", "中間", "他站在隊伍的中間。"], ["ㄓㄨㄥˋ", "中獎、打中", "中獎", "他買彩券中獎了。"]]],
+  ["乘", [["ㄔㄥˊ", "乘車、乘坐", "乘車", "我們乘車去郊遊。"], ["ㄕㄥˋ", "古代兵車的計算", "千乘", "古代大國有千乘兵車。"]]],
+  ["冠", [["ㄍㄨㄢ", "衣冠、帽子", "衣冠", "他衣冠整齊地出門。"], ["ㄍㄨㄢˋ", "冠軍、第一名", "冠軍", "他得到跑步比賽的冠軍。"]]],
+  ["惡", [["ㄜˋ", "善惡、邪惡", "善惡", "故事裡善惡分明。"], ["ㄨˋ", "厭惡、討厭", "厭惡", "他厭惡說謊的行為。"], ["ㄜˇ", "惡心、想吐", "惡心", "聞到臭味，他覺得惡心。"]]],
+  ["降", [["ㄐㄧㄤˋ", "降落、下降", "降落", "飛機緩緩降落。"], ["ㄒㄧㄤˊ", "投降、認輸", "投降", "敵人舉白旗投降。"]]],
+  ["強", [["ㄑㄧㄤˊ", "強大、強壯", "強大", "他的力氣很強大。"], ["ㄑㄧㄤˇ", "勉強、不情願", "勉強", "他勉強答應了。"], ["ㄐㄧㄤˋ", "倔強、固執", "倔強", "他的個性很倔強。"]]],
+  // 第10單元 破音大師
+  ["屬", [["ㄕㄨˇ", "屬於、歸屬", "屬於", "這本書屬於圖書館。"], ["ㄓㄨˇ", "家屬、親屬", "家屬", "家屬陪病人去醫院。"]]],
+  ["曾", [["ㄘㄥˊ", "曾經、以前", "曾經", "我曾經去過阿里山。"], ["ㄗㄥ", "曾祖父的曾", "曾祖父", "曾祖父今年九十歲。"]]],
+  ["傳", [["ㄔㄨㄢˊ", "傳說、傳遞", "傳說", "這是個古老的傳說。"], ["ㄓㄨㄢˋ", "傳記、故事", "傳記", "他讀了愛迪生的傳記。"]]],
+  ["創", [["ㄔㄨㄤˋ", "創造、創作", "創造", "他創造了一個新遊戲。"], ["ㄔㄨㄤ", "創傷、傷口", "創傷", "跌倒的創傷要消毒。"]]],
+  ["劃", [["ㄏㄨㄚˋ", "劃分、分開", "劃分", "老師把同學劃分成四組。"], ["ㄏㄨㄚˊ", "劃破、劃船", "劃破", "他不小心劃破了紙。"]]],
+  ["占", [["ㄓㄢˋ", "占領、占用", "占領", "敵軍占領了城堡。"], ["ㄓㄢ", "占卜、算命", "占卜", "古人用占卜預測吉凶。"]]],
+  ["卡", [["ㄎㄚˇ", "卡片", "卡片", "他寫了一張卡片給老師。"], ["ㄑㄧㄚˇ", "卡住、塞住", "卡住", "鑰匙卡住，轉不動。"]]],
+  ["仇", [["ㄔㄡˊ", "仇人、仇恨", "仇人", "他們從朋友變成仇人。"], ["ㄑㄧㄡˊ", "姓氏", "姓仇", "這位老師姓仇。"]]],
+  ["朝", [["ㄓㄠ", "早晨、今朝", "今朝", "「今朝」就是今天的意思。"], ["ㄔㄠˊ", "朝代、向著", "朝代", "唐朝是一個朝代。"]]],
+  ["漂", [["ㄆㄧㄠ", "漂流、漂浮", "漂流", "小船在河上漂流。"], ["ㄆㄧㄠˋ", "漂亮", "漂亮", "這朵花很漂亮。"], ["ㄆㄧㄠˇ", "漂白", "漂白", "白衣服可以用漂白水漂白。"]]],
+);
+
+var UNITS = [
+  { name: "明星破音字", from: 1, to: 10 },
+  { name: "日常小幫手", from: 11, to: 20 },
+  { name: "生活百貨", from: 21, to: 30 },
+  { name: "千變萬化", from: 31, to: 40 },
+  { name: "語氣與輕聲", from: 41, to: 50 },
+  { name: "動作高手", from: 51, to: 60 },
+  { name: "進階挑戰", from: 61, to: 70 },
+  { name: "身體與自然", from: 71, to: 80 },
+  { name: "文言小高手", from: 81, to: 90 },
+  { name: "破音大師", from: 91, to: 100 },
+];
+
+var LEVELS = RAW.map(function (entry, i) { var char = entry[0], readings = entry[1]; return {
+  n: i + 1,
+  char,
+  readings: readings.map(function (r) { return { z: r[0], m: r[1], w: r[2], s: r[3] }; }),
+}; });
+
+
+      /* ---------- 本機進度（localStorage） ---------- */
+      var STORAGE_KEY = "poyinzi-100-share-v1";
+      var store = loadStore();
+      var storageOk = true;
+
+      function emptyStore() { return { progress: {}, wrong: [], nextWrongId: 1 }; }
+      function loadStore() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return emptyStore();
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return emptyStore();
+          return {
+            progress: parsed.progress && typeof parsed.progress === "object" ? parsed.progress : {},
+            wrong: Array.isArray(parsed.wrong) ? parsed.wrong : [],
+            nextWrongId: typeof parsed.nextWrongId === "number" ? parsed.nextWrongId : 1
+          };
+        } catch (e) { return emptyStore(); }
+      }
+      function saveStore() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+          storageOk = true;
+        } catch (e) { storageOk = false; }
+        return storageOk;
+      }
+      function starsFor(score) { return score >= 100 ? 3 : score >= 80 ? 2 : score >= 60 ? 1 : 0; }
+      function submitResult(level, score, wrongItems) {
+        var prev = store.progress[level.n] || null;
+        var passed = score >= 60;
+        store.progress[level.n] = {
+          level: level.n,
+          bestScore: Math.max(prev ? prev.bestScore : 0, score),
+          stars: Math.max(prev ? prev.stars : 0, starsFor(score)),
+          attempts: (prev ? prev.attempts : 0) + 1,
+          completed: Boolean(prev && prev.completed) || passed
+        };
+        store.wrong = store.wrong.filter(function (w) { return w.level !== level.n; });
+        wrongItems.forEach(function (w) {
+          store.wrong.unshift({
+            id: store.nextWrongId++, level: level.n, char: level.char,
+            question: w.question, correctAnswer: w.correctAnswer, explanation: w.explanation
+          });
+        });
+        return saveStore();
+      }
+
+      /* ---------- 小工具 ---------- */
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function mulberry32(seed) {
+        var a = seed >>> 0;
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          var t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      function shuffled(arr, rand) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(rand() * (i + 1));
+          var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
+      function starsHtml(n, cls) {
+        var out = '<span class="stars ' + (cls || "") + '" role="img" aria-label="' + n + ' 顆星">';
+        for (var i = 1; i <= 3; i++) {
+          out += '<span style="color:' + (i <= n ? "var(--gold)" : "var(--locked)") + '">★</span>';
+        }
+        return out + "</span>";
+      }
+      var LOCK_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+      function highlighted(sentence, word) {
+        var idx = sentence.indexOf(word);
+        if (idx < 0) return esc(sentence);
+        return esc(sentence.slice(0, idx)) + '<span class="hl">' + esc(word) + "</span>" + esc(sentence.slice(idx + word.length));
+      }
+      function unitOf(n) {
+        for (var i = 0; i < UNITS.length; i++) {
+          if (n >= UNITS[i].from && n <= UNITS[i].to) return UNITS[i];
+        }
+        return null;
+      }
+      function completedSet() {
+        var set = {};
+        Object.keys(store.progress).forEach(function (k) {
+          if (store.progress[k].completed) set[store.progress[k].level] = true;
+        });
+        return set;
+      }
+      function isUnlocked(n, completed) { return n === 1 || Boolean(completed[n - 1]); }
+
+      /* ---------- 出題（與原版相同邏輯） ---------- */
+      function toneVariants(z) {
+        var base = z.replace(/[ˊˇˋ˙]/g, "");
+        return [base, base + "ˊ", base + "ˇ", base + "ˋ", "˙" + base];
+      }
+      function zhuyinOptions(level, rand) {
+        var real = level.readings.map(function (r) { return r.z; });
+        var opts = real.slice();
+        var variants = shuffled(
+          level.readings.flatMap(function (r) { return toneVariants(r.z); })
+            .filter(function (v) { return real.indexOf(v) < 0; }),
+          rand
+        );
+        for (var i = 0; i < variants.length && opts.length < 4; i++) {
+          if (opts.indexOf(variants[i]) < 0) opts.push(variants[i]);
+        }
+        return shuffled(opts.slice(0, 4), rand);
+      }
+      function fillOptions(level, values, pick, rand) {
+        var opts = [];
+        values.forEach(function (v) { if (opts.indexOf(v) < 0) opts.push(v); });
+        var step = 13;
+        while (opts.length < 4) {
+          var other = LEVELS[(level.n - 1 + step) % LEVELS.length];
+          var v = pick(other.readings[0]);
+          if (opts.indexOf(v) < 0) opts.push(v);
+          step += 7;
+        }
+        return shuffled(opts.slice(0, 4), rand);
+      }
+      function explain(level, r) {
+        return "「" + r.w + "」的「" + level.char + "」讀 " + r.z + "，意思是「" + r.m + "」。";
+      }
+      function generateQuestions(level, attempt) {
+        var rand = mulberry32(level.n * 100003 + attempt * 977 + 17);
+        var rs = level.readings;
+        var r0 = rs[0];
+        var r1 = rs[1 % rs.length];
+        var qs = [];
+        function sentenceQ(r) {
+          return {
+            text: "「" + level.char + "」在這句話裡讀什麼？",
+            sentence: r.s, word: r.w,
+            options: zhuyinOptions(level, rand),
+            answer: r.z, explanation: explain(level, r),
+            plain: r.s + "「" + level.char + "」讀什麼？"
+          };
+        }
+        qs.push(sentenceQ(r0));
+        qs.push(sentenceQ(r1));
+        var rm = rs[level.n % rs.length];
+        qs.push({
+          text: "「" + rm.w + "」的「" + level.char + "」是什麼意思？",
+          options: fillOptions(level, rs.map(function (r) { return r.m; }), function (r) { return r.m; }, rand),
+          answer: rm.m, explanation: explain(level, rm),
+          plain: "「" + rm.w + "」的「" + level.char + "」是什麼意思？"
+        });
+        var rw = rs[(level.n + 1) % rs.length];
+        qs.push({
+          text: "哪個詞語的「" + level.char + "」讀 " + rw.z + "？",
+          options: fillOptions(level, rs.map(function (r) { return r.w; }), function (r) { return r.w; }, rand),
+          answer: rw.w, explanation: explain(level, rw),
+          plain: "哪個詞語的「" + level.char + "」讀 " + rw.z + "？"
+        });
+        if (rs.length >= 3) {
+          qs.push(sentenceQ(rs[2]));
+        } else {
+          qs.push({
+            text: "「" + r0.w + "」的「" + level.char + "」讀什麼？",
+            options: zhuyinOptions(level, rand),
+            answer: r0.z, explanation: explain(level, r0),
+            plain: "「" + r0.w + "」的「" + level.char + "」讀什麼？"
+          });
+        }
+        return qs;
+      }
+
+      /* ---------- 畫面狀態 ---------- */
+      var view = { kind: "home", n: 1 };
+      var homeQuery = "";
+      var homeFilter = "all";
+      var session = null; // { level, phase, attempt, qi, selected, answers, questions, savedOk }
+
+      function updateNav() {
+        document.getElementById("nav-home").setAttribute("aria-current", view.kind !== "wrong" ? "page" : "false");
+        if (view.kind === "wrong") {
+          document.getElementById("nav-home").removeAttribute("aria-current");
+          document.getElementById("nav-wrong").setAttribute("aria-current", "page");
+        } else {
+          document.getElementById("nav-wrong").removeAttribute("aria-current");
+        }
+        var badge = document.getElementById("wrong-badge");
+        badge.hidden = store.wrong.length === 0;
+        badge.textContent = store.wrong.length;
+      }
+      function render() {
+        updateNav();
+        var app = document.getElementById("app");
+        if (view.kind === "home") app.innerHTML = homeHtml();
+        else if (view.kind === "wrong") app.innerHTML = wrongHtml();
+        else app.innerHTML = levelHtml();
+        if (view.kind === "home") bindSearch();
+      }
+      function goHome() { view = { kind: "home", n: 1 }; session = null; render(); window.scrollTo(0, 0); }
+      function openLevel(n) {
+        view = { kind: "level", n: n };
+        session = {
+          level: LEVELS[n - 1], phase: "teach", attempt: 0, qi: 0,
+          selected: null, answers: [], questions: generateQuestions(LEVELS[n - 1], 0), savedOk: true
+        };
+        render(); window.scrollTo(0, 0);
+      }
+
+      /* ---------- 首頁：100 級地圖 ---------- */
+      function matchesLevel(l, completed) {
+        if (homeFilter === "done" && !completed[l.n]) return false;
+        if (homeFilter === "todo" && completed[l.n]) return false;
+        var q = homeQuery.trim();
+        if (!q) return true;
+        if (l.char.indexOf(q) >= 0) return true;
+        return l.readings.some(function (r) {
+          return r.z.indexOf(q) >= 0 || r.w.indexOf(q) >= 0 || r.m.indexOf(q) >= 0;
+        });
+      }
+      function unitsHtml(completed) {
+        var html = "";
+        var any = false;
+        UNITS.forEach(function (unit, ui) {
+          var levels = LEVELS.filter(function (l) {
+            return l.n >= unit.from && l.n <= unit.to && matchesLevel(l, completed);
+          });
+          if (levels.length === 0) return;
+          any = true;
+          var unitDone = LEVELS.filter(function (l) {
+            return l.n >= unit.from && l.n <= unit.to && completed[l.n];
+          }).length;
+          html += '<section><h2 class="unit-title">第' + (ui + 1) + "單元・" + esc(unit.name) +
+            '<span class="unit-count">' + unitDone + "/10</span></h2><div class=\"level-grid\">";
+          levels.forEach(function (l) {
+            var p = store.progress[l.n];
+            var unlocked = isUnlocked(l.n, completed);
+            var done = Boolean(completed[l.n]);
+            var label = unlocked
+              ? "第 " + l.n + " 級「" + l.char + "」" + (done ? "，已完成，" + (p ? p.stars : 0) + " 顆星，最高 " + (p ? p.bestScore : 0) + " 分" : "")
+              : "第 " + l.n + " 級「" + l.char + "」，尚未解鎖";
+            html += '<button type="button" class="level-card' + (done ? " done" : "") + (unlocked ? "" : " locked") + '"' +
+              (unlocked ? ' data-action="open-level" data-n="' + l.n + '"' : " disabled") +
+              ' aria-label="' + esc(label) + '">' +
+              '<span class="level-top"><span>第' + l.n + "級</span>" +
+              (unlocked ? "" : '<span style="color:var(--locked)">' + LOCK_SVG + "</span>") + "</span>" +
+              '<span class="level-char font-char">' + esc(l.char) + "</span>" +
+              '<span class="level-zhuyin">' + esc(l.readings.map(function (r) { return r.z; }).join("・")) + "</span>" +
+              '<span class="level-words">' + esc(l.readings.map(function (r) { return r.w; }).join("／")) + "</span>";
+            if (p && p.attempts > 0) {
+              html += '<span class="level-foot">' + starsHtml(p.stars) + "<span><strong>" + p.bestScore + "分</strong></span></span>";
+            } else {
+              html += '<span class="level-foot">' + (unlocked ? "點我開始" : "先通過上一級") + "</span>";
+            }
+            html += "</button>";
+          });
+          html += "</div></section>";
+        });
+        if (!any) {
+          html += '<p style="margin-top:2.5rem;text-align:center" class="dim">找不到符合的字，換個關鍵字試試。</p>';
+        }
+        return html;
+      }
+      function homeHtml() {
+        var completed = completedSet();
+        var doneCount = Object.keys(completed).length;
+        var totalStars = Object.keys(store.progress).reduce(function (s, k) { return s + store.progress[k].stars; }, 0);
+        var nextLevel = null;
+        for (var i = 0; i < LEVELS.length; i++) {
+          if (!completed[LEVELS[i].n] && isUnlocked(LEVELS[i].n, completed)) { nextLevel = LEVELS[i]; break; }
+        }
+        var html = '<main class="wrap">';
+        html += '<section class="card" style="margin-top:1rem;padding:1.1rem">';
+        if (nextLevel) {
+          var unit = unitOf(nextLevel.n);
+          html += '<div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">' +
+            '<div class="rice-grid" style="width:7rem;height:7rem;border-radius:1rem;flex-shrink:0">' +
+            '<span class="font-char" style="font-size:4.2rem;font-weight:900;line-height:1">' + esc(nextLevel.char) + "</span></div>" +
+            '<div style="flex:1;min-width:12rem">' +
+            '<p style="margin:0;font-size:0.92rem;font-weight:700" class="dim">第 ' + nextLevel.n + " 級" + (unit ? "・" + esc(unit.name) : "") + "</p>" +
+            '<div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.4rem">' +
+            nextLevel.readings.map(function (r) {
+              return '<span class="chip">' + esc(r.w) + " " + esc(r.z) + "</span>";
+            }).join("") + "</div>" +
+            '<button type="button" class="btn-primary" style="margin-top:0.8rem" data-action="open-level" data-n="' + nextLevel.n + '">' +
+            (doneCount === 0 ? "開始第 1 級" : "繼續闖關・第 " + nextLevel.n + " 級") + "</button>" +
+            "</div></div>";
+        } else {
+          html += '<div style="padding:0.5rem 0;text-align:center">' +
+            '<p style="font-size:2.4rem;margin:0" aria-hidden="true">🏆</p>' +
+            '<h2 style="margin:0.5rem 0 0;font-size:1.3rem;font-weight:900">100 級全部完成！</h2>' +
+            '<p class="dim" style="margin:0.3rem 0 0;font-size:0.92rem">你已經是破音字大師了，可以重玩每一級挑戰滿星。</p></div>';
+        }
+        html += '<div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.3rem 1.4rem;font-size:0.92rem;font-weight:700">' +
+          "<span>完成 " + doneCount + " / 100 級</span>" +
+          '<span><span style="color:var(--gold)">★</span> ' + totalStars + " / 300 顆星</span>" +
+          "<span>錯題 " + store.wrong.length + " 題</span></div>" +
+          '<div class="progress-track" style="margin-top:0.5rem" role="progressbar" aria-valuenow="' + doneCount +
+          '" aria-valuemin="0" aria-valuemax="100" aria-label="整體進度">' +
+          '<div class="progress-fill" style="width:' + doneCount + '%"></div></div>';
+        html += "</section>";
+
+        html += '<p class="storage-note"><strong>分享版小提醒：</strong>進度、星星和錯題都存在<strong>這台裝置的瀏覽器</strong>裡，下次用同一台裝置打開還在；換裝置、換瀏覽器或清除瀏覽資料，就會從第 1 級重新開始。</p>';
+
+        html += '<div class="search-row">' +
+          '<label class="sr-only" for="level-search">搜尋破音字</label>' +
+          '<input id="level-search" class="search-input" type="search" placeholder="搜尋：樂、音樂、ㄩㄝˋ…" value="' + esc(homeQuery) + '" />' +
+          [["all", "全部"], ["todo", "未完成"], ["done", "已完成"]].map(function (pair) {
+            return '<button type="button" class="filter-btn" data-action="filter" data-filter="' + pair[0] +
+              '" aria-pressed="' + (homeFilter === pair[0]) + '">' + pair[1] + "</button>";
+          }).join("") + "</div>";
+
+        html += '<div id="units">' + unitsHtml(completed) + "</div>";
+
+        html += '<footer style="margin-top:2.5rem;text-align:center">' +
+          '<p class="dim" style="font-size:0.8rem;line-height:1.7;margin:0">讀音依教育部《國語辭典簡編本》核對，只列國小常用讀音。' +
+          '<a href="https://dict.concised.moe.edu.tw/" target="_blank" rel="noreferrer">查辭典</a></p>' +
+          '<button type="button" class="btn-ghost" style="margin-top:0.8rem" data-action="reset">重置進度（清除星星與錯題）</button>' +
+          "</footer></main>";
+        return html;
+      }
+      function bindSearch() {
+        var input = document.getElementById("level-search");
+        if (!input) return;
+        input.addEventListener("input", function () {
+          homeQuery = input.value;
+          document.getElementById("units").innerHTML = unitsHtml(completedSet());
+        });
+      }
+
+      /* ---------- 單級：教學卡 → 練習 → 結算 ---------- */
+      function levelHtml() {
+        var level = session.level;
+        var best = store.progress[level.n];
+        var unit = unitOf(level.n);
+        var html = '<main class="wrap">' +
+          '<div style="margin-top:1rem;display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap">' +
+          '<button type="button" class="btn-ghost" data-action="nav-home" aria-label="回到課程地圖">← 地圖</button>' +
+          '<p style="margin:0;font-size:0.92rem;font-weight:700" class="dim">第 ' + level.n + " 級" +
+          (unit ? "・" + esc(unit.name) : "") +
+          (best && best.attempts > 0 ? "　最佳 " + best.bestScore + " 分" : "") + "</p>" +
+          (best && best.stars > 0 ? starsHtml(best.stars) : "") + "</div>";
+
+        if (session.phase === "teach") {
+          html += '<section style="margin-top:1rem"><div class="teach-layout">' +
+            '<div class="rice-grid teach-big"><span class="font-char">' + esc(level.char) + "</span></div>" +
+            '<div class="reading-list">' +
+            level.readings.map(function (r) {
+              return '<article class="card reading-card"><div class="reading-head">' +
+                '<span class="reading-z">' + esc(r.z) + "</span>" +
+                '<span class="reading-w">' + esc(r.w) + "</span>" +
+                '<span class="reading-m">' + esc(r.m) + "</span></div>" +
+                '<p class="reading-s">' + highlighted(r.s, r.w) + "</p></article>";
+            }).join("") + "</div></div>" +
+            '<p class="dim" style="margin:1rem 0 0;text-align:center;font-size:0.92rem">先記住每個讀音的意思，再挑戰 5 題練習。答對 3 題以上就通過，可以解鎖下一級！</p>' +
+            '<button type="button" class="btn-primary full-btn" data-action="start-quiz">開始練習（5 題）</button></section>';
+        } else if (session.phase === "quiz") {
+          var q = session.questions[session.qi];
+          var answered = session.selected !== null;
+          var lastCorrect = answered && session.selected === q.answer;
+          html += '<section style="margin-top:1rem">' +
+            '<div style="display:flex;align-items:center;gap:0.75rem">' +
+            '<div class="progress-track" style="flex:1" role="progressbar" aria-valuenow="' + (session.qi + 1) +
+            '" aria-valuemin="1" aria-valuemax="5" aria-label="練習進度">' +
+            '<div class="progress-fill" style="width:' + (((session.qi + (answered ? 1 : 0)) / 5) * 100) + '%"></div></div>' +
+            '<span class="dim" style="font-size:0.92rem;font-weight:700">第 ' + (session.qi + 1) + " / 5 題</span></div>" +
+            '<div class="card" style="margin-top:1rem;padding:1.25rem">';
+          if (q.sentence) {
+            html += '<p class="quiz-sentence">' + highlighted(q.sentence, q.word || level.char) + "</p>";
+          }
+          html += '<h2 class="quiz-q">' + esc(q.text) + '</h2><div class="options">';
+          q.options.forEach(function (opt, i) {
+            var cls = "option";
+            var mark = "";
+            if (answered && opt === q.answer) { cls += " correct"; mark = " ✓"; }
+            else if (answered && opt === session.selected) { cls += " wrong"; mark = " ✗"; }
+            else if (answered) { cls += " dimmed"; }
+            html += '<button type="button" class="' + cls + '" data-action="choose" data-i="' + i + '"' +
+              (answered ? " disabled" : "") + ' aria-label="選項 ' + esc(opt) + '">' + esc(opt) + mark + "</button>";
+          });
+          html += "</div>";
+          if (answered) {
+            html += '<div class="feedback ' + (lastCorrect ? "good" : "bad") + '" role="status">' +
+              '<p class="fb-title">' + (lastCorrect ? "答對了，太棒了！" : "答錯了，正確答案是「" + esc(q.answer) + "」。") + "</p>" +
+              '<p class="fb-body">' + esc(q.explanation) + "</p>" +
+              '<button type="button" class="btn-primary full-btn" data-action="next-q">' +
+              (session.qi + 1 >= session.questions.length ? "看結果" : "下一題") + "</button></div>";
+          }
+          html += "</div></section>";
+        } else {
+          var correctCount = session.answers.filter(Boolean).length;
+          var score = correctCount * 20;
+          var stars = starsFor(score);
+          var passed = score >= 60;
+          html += '<section style="margin-top:1rem"><div class="card" style="padding:1.5rem;text-align:center">' +
+            '<div class="pop-in">' + starsHtml(stars, "result-stars") + "</div>" +
+            '<h2 style="margin:0.6rem 0 0;font-size:1.5rem;font-weight:900">' +
+            (score === 100 ? "滿分！你是破音字高手！" : passed ? "通過了，做得好！" : "差一點點，再試一次！") + "</h2>" +
+            '<p class="dim" style="margin:0.4rem 0 0">第 ' + level.n + " 級「" + esc(level.char) + "」答對 " + correctCount +
+            " / 5 題・" + score + " 分" +
+            (passed && level.n < 100 ? "・第 " + (level.n + 1) + " 級已解鎖" : "") +
+            (!passed ? "・答對 3 題以上就能通過" : "") + "</p>";
+          if (!session.savedOk) {
+            html += '<p role="alert" style="margin:0.8rem 0 0;font-weight:700;color:var(--bad)">這個瀏覽器無法儲存進度（可能是無痕模式），這次成績關掉頁面就會消失。</p>';
+          }
+          html += '<div class="result-actions">' +
+            '<button type="button" class="btn-soft" data-action="replay">再玩一次' + (stars < 3 ? "，挑戰滿星" : "") + "</button>";
+          if (passed && level.n < 100) {
+            html += '<button type="button" class="btn-primary" data-action="open-level" data-n="' + (level.n + 1) +
+              '">下一級：第 ' + (level.n + 1) + " 級「" + esc(LEVELS[level.n].char) + "」</button>";
+          }
+          html += '<button type="button" class="btn-soft" data-action="nav-home">回地圖</button></div></div>';
+
+          if (session.answers.some(function (a) { return !a; })) {
+            html += '<div class="card" style="margin-top:1rem;padding:1.25rem">' +
+              '<h3 style="margin:0;font-size:1.12rem;font-weight:900">錯題回顧</h3>' +
+              '<ul style="margin:0.75rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:0.75rem">';
+            session.questions.forEach(function (qq, i) {
+              if (session.answers[i]) return;
+              html += '<li style="border-radius:1rem;padding:0.9rem;background:var(--bad-bg)">' +
+                '<p style="margin:0;font-weight:700">' + esc(qq.plain) + "</p>" +
+                '<p style="margin:0.3rem 0 0;font-size:0.92rem">正確答案：<span style="font-weight:900;color:var(--good)">' + esc(qq.answer) + "</span></p>" +
+                '<p class="dim" style="margin:0.2rem 0 0;font-size:0.92rem">' + esc(qq.explanation) + "</p></li>";
+            });
+            html += '</ul><p class="dim" style="margin:0.8rem 0 0;font-size:0.8rem">這些錯題也收進「錯題本」了，隨時可以回來複習。</p></div>';
+          }
+          html += "</section>";
+        }
+        return html + "</main>";
+      }
+
+      /* ---------- 錯題本 ---------- */
+      function wrongHtml() {
+        var html = '<main class="wrap">' +
+          '<div style="margin-top:1rem;display:flex;align-items:center;justify-content:space-between;gap:0.75rem">' +
+          '<h2 style="margin:0;font-size:1.3rem;font-weight:900">錯題本</h2>';
+        if (store.wrong.length > 0) {
+          html += '<button type="button" class="btn-ghost" data-action="clear-wrong">清除錯題</button>';
+        }
+        html += "</div>" +
+          '<p class="dim" style="margin:0.3rem 0 0;font-size:0.92rem">練習答錯的題目會收在這裡；重新挑戰該級並答對，錯題就會更新。</p>';
+        if (store.wrong.length === 0) {
+          html += '<div class="card" style="margin-top:2.5rem;padding:2rem;text-align:center">' +
+            '<p style="font-size:2.4rem;margin:0" aria-hidden="true">🎉</p>' +
+            '<p style="margin:0.5rem 0 0;font-weight:900">目前沒有錯題</p>' +
+            '<p class="dim" style="margin:0.3rem 0 0;font-size:0.92rem">去課程地圖挑一級開始練習吧！</p></div>';
+        } else {
+          html += '<ul style="margin:1rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:0.75rem">';
+          store.wrong.forEach(function (w) {
+            html += '<li class="card wrong-item">' +
+              '<div class="rice-grid wrong-char"><span class="font-char">' + esc(w.char) + "</span></div>" +
+              '<div style="flex:1;min-width:0">' +
+              '<p class="dim" style="margin:0;font-size:0.8rem;font-weight:700">第 ' + w.level + " 級</p>" +
+              '<p style="margin:0.15rem 0 0;font-weight:700">' + esc(w.question) + "</p>" +
+              '<p style="margin:0.3rem 0 0;font-size:0.92rem">正確答案：<span style="font-weight:900;color:var(--good)">' + esc(w.correctAnswer) + "</span></p>" +
+              '<p class="dim" style="margin:0.2rem 0 0;font-size:0.92rem">' + esc(w.explanation) + "</p>" +
+              '<button type="button" class="btn-primary" style="margin-top:0.6rem;padding:0.55rem 1.1rem;font-size:0.92rem" data-action="open-level" data-n="' + w.level + '">重新練習第 ' + w.level + " 級</button>" +
+              "</div></li>";
+          });
+          html += "</ul>";
+        }
+        return html + "</main>";
+      }
+
+      /* ---------- 確認對話框 ---------- */
+      var modalConfirm = null;
+      function showConfirm(title, body, confirmLabel, onConfirm) {
+        modalConfirm = onConfirm;
+        document.getElementById("modal-root").innerHTML =
+          '<div class="modal-backdrop" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
+          '<div class="modal"><h2>' + esc(title) + "</h2><p>" + esc(body) + "</p>" +
+          '<div class="modal-actions">' +
+          '<button type="button" class="btn-soft" data-action="modal-cancel">取消</button>' +
+          '<button type="button" class="btn-primary" data-action="modal-confirm">' + esc(confirmLabel) + "</button>" +
+          "</div></div></div>";
+      }
+      function hideConfirm() {
+        modalConfirm = null;
+        document.getElementById("modal-root").innerHTML = "";
+      }
+
+      /* ---------- 事件 ---------- */
+      document.addEventListener("click", function (e) {
+        var el = e.target.closest("[data-action]");
+        if (!el || el.disabled) return;
+        var action = el.getAttribute("data-action");
+        if (action === "nav-home") goHome();
+        else if (action === "nav-wrong") { view = { kind: "wrong", n: 1 }; session = null; render(); window.scrollTo(0, 0); }
+        else if (action === "open-level") openLevel(parseInt(el.getAttribute("data-n"), 10));
+        else if (action === "filter") { homeFilter = el.getAttribute("data-filter"); render(); }
+        else if (action === "reset") {
+          showConfirm("確定要重置進度嗎？",
+            "這台裝置瀏覽器裡所有級別的星星、分數和錯題記錄都會被清除，從第 1 級重新開始。這個動作不能復原。",
+            "確定重置",
+            function () { store = emptyStore(); saveStore(); homeQuery = ""; homeFilter = "all"; goHome(); });
+        } else if (action === "clear-wrong") {
+          showConfirm("清除全部錯題？", "錯題本會清空，但每一級的星星和分數會保留。", "確定清除",
+            function () { store.wrong = []; saveStore(); render(); });
+        } else if (action === "modal-cancel") hideConfirm();
+        else if (action === "modal-confirm") { var fn = modalConfirm; hideConfirm(); if (fn) fn(); }
+        else if (action === "start-quiz") {
+          session.phase = "quiz"; session.qi = 0; session.selected = null; session.answers = [];
+          render(); window.scrollTo(0, 0);
+        } else if (action === "choose") {
+          if (!session || session.selected !== null) return;
+          var opt = session.questions[session.qi].options[parseInt(el.getAttribute("data-i"), 10)];
+          session.selected = opt;
+          session.answers.push(opt === session.questions[session.qi].answer);
+          render();
+        } else if (action === "next-q") {
+          if (session.qi + 1 >= session.questions.length) {
+            var wrongItems = session.questions
+              .filter(function (_, i) { return !session.answers[i]; })
+              .map(function (q) {
+                return { question: q.plain, correctAnswer: q.answer, explanation: q.explanation };
+              });
+            var score = session.answers.filter(Boolean).length * 20;
+            session.savedOk = submitResult(session.level, score, wrongItems);
+            session.phase = "result";
+            updateNav();
+          } else {
+            session.qi += 1; session.selected = null;
+          }
+          render(); window.scrollTo(0, 0);
+        } else if (action === "replay") {
+          session.attempt += 1;
+          session.questions = generateQuestions(session.level, session.attempt);
+          session.phase = "teach"; session.qi = 0; session.selected = null; session.answers = [];
+          render(); window.scrollTo(0, 0);
+        }
+      });
+
+      render();
+    </script>
+  </body>
+</html>
